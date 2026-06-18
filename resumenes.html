@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Resúmenes - NovaLearn</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Urbanist',sans-serif; }
+
+body { background:#F6F5FB; display:flex; justify-content:center; min-height:100vh; overflow-x:hidden; -webkit-tap-highlight-color: transparent; }
+
+.app { width:100%; max-width:430px; padding:24px 18px 120px; }
+
+/* HEADER */
+.header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+.back-btn { width:42px; height:42px; background:#fff; border:none; border-radius:15px; display:flex; justify-content:center; align-items:center; box-shadow:0 10px 30px rgba(123,97,255,0.08); cursor:pointer; transition:transform 0.2s; }
+.back-btn:active { transform:scale(0.95); }
+.back-btn i { font-size:18px; color:#1B1B1B; }
+.header h1 { font-size:24px; font-weight:800; color:#111827; letter-spacing:-0.5px; flex:1; }
+
+/* FILTROS */
+.filtros { display:flex; gap:10px; margin-bottom:24px; overflow-x:auto; padding-bottom:4px; }
+.filtros::-webkit-scrollbar { display:none; }
+.filtro { padding:10px 18px; border-radius:30px; border:1.5px solid #E2E8F0; background:#fff; font-size:14px; font-weight:700; color:#6B7280; cursor:pointer; white-space:nowrap; transition:all 0.2s; }
+.filtro.active { background:#6B5CFF; color:#fff; border-color:#6B5CFF; }
+
+/* RESUMEN CARD */
+.resumen-card { background:#fff; border-radius:24px; padding:22px; margin-bottom:16px; box-shadow:0 10px 30px rgba(112,115,255,0.06); }
+.resumen-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.resumen-icon { width:44px; height:44px; border-radius:14px; display:flex; justify-content:center; align-items:center; font-size:20px; flex-shrink:0; }
+.icon-fisica { background:linear-gradient(135deg,#3F8CFF,#246BFD); color:#fff; }
+.icon-quimica { background:linear-gradient(135deg,#3BE2D0,#16C6B4); color:#fff; }
+.icon-mate { background:linear-gradient(135deg,#B96CFF,#7C52FF); color:#fff; }
+.resumen-title { font-size:17px; font-weight:800; color:#111827; flex:1; }
+.resumen-tema { font-size:12px; font-weight:700; color:#6B7280; margin-bottom:10px; }
+.resumen-content { font-size:14px; font-weight:500; color:#4B5563; line-height:1.7; }
+.resumen-content ul { margin-left:18px; margin-top:8px; }
+.resumen-content li { margin-bottom:6px; }
+.resumen-footer { display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:14px; border-top:1px solid #F3F4F6; }
+.resumen-time { font-size:12px; font-weight:600; color:#9CA3AF; }
+.resumen-btn { padding:8px 16px; border-radius:12px; background:#F2F6FF; color:#6B5CFF; font-size:13px; font-weight:700; border:none; cursor:pointer; }
+
+/* TAB BAR */
+.tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; height:88px; background:#fff; border-top-left-radius:30px; border-top-right-radius:30px; display:flex; justify-content:space-around; align-items:center; box-shadow:0 -10px 30px rgba(117,117,170,0.08); z-index:100; }
+.tab { display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0; width:60px; color:#A6A6BA; transition:0.3s; cursor:pointer; text-decoration:none; }
+.tab i { font-size:20px; }
+.tab span { font-size:11px; font-weight:700; }
+.tab.active { color:#6B5CFF; }
+
+@media(min-width:431px){ body { background:#e8e6f3; } .app { background:#F6F5FB; min-height:100vh; } }
+</style>
+
+<div class="app">
+
+  <header class="header">
+    <button class="back-btn" onclick="window.location.href='undecimo.html'">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <h1>Resúmenes</h1>
+  </header>
+
+  <div class="filtros">
+    <div class="filtro active" data-materia="todos">Todos</div>
+    <div class="filtro" data-materia="fisica">Física</div>
+    <div class="filtro" data-materia="quimica">Química</div>
+    <div class="filtro" data-materia="mate">Matemática</div>
+  </div>
+
+  <!-- RESUMEN 1 - FÍSICA -->
+  <div class="resumen-card" data-materia="fisica">
+    <div class="resumen-header">
+      <div class="resumen-icon icon-fisica"><i class="fa-solid fa-atom"></i></div>
+      <div class="resumen-title">Leyes de Newton</div>
+    </div>
+    <div class="resumen-tema">Mecánica clásica · Física</div>
+    <div class="resumen-content">
+      Las tres leyes fundamentales del movimiento:
+      <ul>
+        <li><strong>Primera Ley (Inercia):</strong> Un cuerpo permanece en reposo o en movimiento rectilíneo uniforme a menos que una fuerza neta actúe sobre él.</li>
+        <li><strong>Segunda Ley:</strong> F = m·a. La aceleración es directamente proporcional a la fuerza neta e inversamente proporcional a la masa.</li>
+        <li><strong>Tercera Ley:</strong> A toda acción corresponde una reacción igual y opuesta.</li>
+      </ul>
+    </div>
+    <div class="resumen-footer">
+      <span class="resumen-time">⏱ 5 min de lectura</span>
+      <button class="resumen-btn">Leer más</button>
+    </div>
+  </div>
+
+  <!-- RESUMEN 2 - QUÍMICA -->
+  <div class="resumen-card" data-materia="quimica">
+    <div class="resumen-header">
+      <div class="resumen-icon icon-quimica"><i class="fa-solid fa-flask"></i></div>
+      <div class="resumen-title">Estequiometría Básica</div>
+    </div>
+    <div class="resumen-tema">Química general · Química</div>
+    <div class="resumen-content">
+      La estequiometría estudia las relaciones cuantitativas en las reacciones químicas.
+      <ul>
+        <li><strong>Mol:</strong> Unidad de cantidad de sustancia (6.022 × 10²³ partículas)</li>
+        <li><strong>Masa molar:</strong> Masa de un mol de sustancia (g/mol)</li>
+        <li><strong>Ecuación balanceada:</strong> Coeficientes indican proporciones molares</li>
+        <li><strong>Rendimiento:</strong> (moles reales / moles teóricos) × 100%</li>
+      </ul>
+    </div>
+    <div class="resumen-footer">
+      <span class="resumen-time">⏱ 7 min de lectura</span>
+      <button class="resumen-btn">Leer más</button>
+    </div>
+  </div>
+
+  <!-- RESUMEN 3 - MATEMÁTICA -->
+  <div class="resumen-card" data-materia="mate">
+    <div class="resumen-header">
+      <div class="resumen-icon icon-mate"><i class="fa-solid fa-square-root-variable"></i></div>
+      <div class="resumen-title">Derivadas Básicas</div>
+    </div>
+    <div class="resumen-tema">Cálculo diferencial · Matemática</div>
+    <div class="resumen-content">
+      Reglas fundamentales de derivación:
+      <ul>
+        <li><strong>Constante:</strong> d/dx(c) = 0</li>
+        <li><strong>Potencia:</strong> d/dx(xⁿ) = n·xⁿ⁻¹</li>
+        <li><strong>Suma:</strong> d/dx(f+g) = f' + g'</li>
+        <li><strong>Producto:</strong> d/dx(f·g) = f'·g + f·g'</li>
+        <li><strong>Cociente:</strong> d/dx(f/g) = (f'·g - f·g') / g²</li>
+      </ul>
+    </div>
+    <div class="resumen-footer">
+      <span class="resumen-time">⏱ 4 min de lectura</span>
+      <button class="resumen-btn">Leer más</button>
+    </div>
+  </div>
+
+  <!-- RESUMEN 4 - FÍSICA -->
+  <div class="resumen-card" data-materia="fisica">
+    <div class="resumen-header">
+      <div class="resumen-icon icon-fisica"><i class="fa-solid fa-wave-square"></i></div>
+      <div class="resumen-title">Ondas Mecánicas</div>
+    </div>
+    <div class="resumen-tema">Ondas y sonido · Física</div>
+    <div class="resumen-content">
+      Características de las ondas mecánicas:
+      <ul>
+        <li><strong>Longitud de onda (λ):</strong> Distancia entre dos puntos equivalentes consecutivos</li>
+        <li><strong>Frecuencia (f):</strong> Número de ciclos por segundo (Hz)</li>
+        <li><strong>Velocidad:</strong> v = λ·f</li>
+        <li><strong>Amplitud:</strong> Desplazamiento máximo desde la posición de equilibrio</li>
+        <li><strong>Tipos:</strong> Transversales (perpendiculares) y longitudinales (paralelas)</li>
+      </ul>
+    </div>
+    <div class="resumen-footer">
+      <span class="resumen-time">⏱ 6 min de lectura</span>
+      <button class="resumen-btn">Leer más</button>
+    </div>
+  </div>
+
+  <!-- RESUMEN 5 - QUÍMICA -->
+  <div class="resumen-card" data-materia="quimica">
+    <div class="resumen-header">
+      <div class="resumen-icon icon-quimica"><i class="fa-solid fa-fire"></i></div>
+      <div class="resumen-title">Termoquímica</div>
+    </div>
+    <div class="resumen-tema">Energía y calor · Química</div>
+    <div class="resumen-content">
+      Conceptos clave de termoquímica:
+      <ul>
+        <li><strong>Entalpía (H):</strong> Medida del calor total de un sistema</li>
+        <li><strong>ΔH > 0:</strong> Endotérmico (absorbe calor)</li>
+        <li><strong>ΔH < 0:</strong> Exotérmico (libera calor)</li>
+        <li><strong>Calor específico:</strong> q = m·c·ΔT</li>
+        <li><strong>Ley de Hess:</strong> La entalpía total es independiente de la ruta</li>
+      </ul>
+    </div>
+    <div class="resumen-footer">
+      <span class="resumen-time">⏱ 8 min de lectura</span>
+      <button class="resumen-btn">Leer más</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+  <div class="tab" data-page="inicio" onclick="window.location.href='undecimo.html'"><i class="fa-solid fa-house"></i><span>Inicio</span></div>
+  <div class="tab" data-page="explorar"><i class="fa-solid fa-magnifying-glass"></i><span>Explorar</span></div>
+  <div class="tab" data-page="miestudio"><i class="fa-solid fa-book-open"></i><span>Mi estudio</span></div>
+  <div class="tab" data-page="progreso"><i class="fa-solid fa-chart-column"></i><span>Progreso</span></div>
+  <div class="tab" data-page="perfil" onclick="window.location.href='perfil.html'"><i class="fa-regular fa-user"></i><span>Perfil</span></div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const filtros = document.querySelectorAll('.filtro');
+  const resumenes = document.querySelectorAll('.resumen-card');
+
+  filtros.forEach(f => {
+    f.addEventListener('click', function() {
+      filtros.forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      const materia = this.dataset.materia;
+      resumenes.forEach(r => {
+        r.style.display = (materia === 'todos' || r.dataset.materia === materia) ? 'block' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('.resumen-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      alert('Contenido completo - Próximamente');
+    });
+  });
+});
+</script>
+</body>
+</html>

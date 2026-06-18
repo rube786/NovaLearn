@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Exámenes - NovaLearn</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Urbanist',sans-serif; }
+
+body { background:#F6F5FB; display:flex; justify-content:center; min-height:100vh; overflow-x:hidden; -webkit-tap-highlight-color: transparent; }
+
+.app { width:100%; max-width:430px; padding:24px 18px 120px; }
+
+/* HEADER */
+.header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+.back-btn { width:42px; height:42px; background:#fff; border:none; border-radius:15px; display:flex; justify-content:center; align-items:center; box-shadow:0 10px 30px rgba(123,97,255,0.08); cursor:pointer; transition:transform 0.2s; }
+.back-btn:active { transform:scale(0.95); }
+.back-btn i { font-size:18px; color:#1B1B1B; }
+.header h1 { font-size:24px; font-weight:800; color:#111827; letter-spacing:-0.5px; flex:1; }
+
+/* EXAMEN CARD */
+.examen-card { background:#fff; border-radius:24px; padding:22px; margin-bottom:16px; box-shadow:0 10px 30px rgba(112,115,255,0.06); cursor:pointer; transition:transform 0.2s; }
+.examen-card:active { transform:scale(0.98); }
+.examen-header { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.examen-icon { width:52px; height:52px; border-radius:16px; display:flex; justify-content:center; align-items:center; font-size:22px; color:#fff; flex-shrink:0; }
+.icon-fisica { background:linear-gradient(135deg,#3F8CFF,#246BFD); }
+.icon-quimica { background:linear-gradient(135deg,#3BE2D0,#16C6B4); }
+.icon-mate { background:linear-gradient(135deg,#B96CFF,#7C52FF); }
+
+.examen-title { font-size:17px; font-weight:800; color:#111827; margin-bottom:4px; }
+.examen-subtitle { font-size:13px; font-weight:600; color:#9CA3AF; }
+.examen-meta { display:flex; gap:16px; margin-top:14px; padding-top:14px; border-top:1px solid #F3F4F6; }
+.examen-meta-item { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#6B7280; }
+.examen-meta-item i { font-size:14px; }
+.examen-btn { width:100%; margin-top:16px; padding:14px; border-radius:16px; border:none; font-size:15px; font-weight:700; cursor:pointer; transition:transform 0.2s; }
+.examen-btn:active { transform:scale(0.97); }
+.btn-iniciar { background:linear-gradient(135deg,#6B5CFF,#9B8FFF); color:#fff; }
+.btn-continuar { background:#F2F6FF; color:#6B5CFF; }
+.btn-completado { background:#F0FDF4; color:#16A34A; }
+
+/* CUESTIONARIO */
+.cuestionario { display:none; }
+.cuestionario.active { display:block; }
+
+.pregunta-num { font-size:13px; font-weight:700; color:#6B5CFF; margin-bottom:8px; }
+.pregunta-texto { font-size:17px; font-weight:700; color:#111827; margin-bottom:20px; line-height:1.5; }
+
+.opciones-examen { display:flex; flex-direction:column; gap:12px; margin-bottom:24px; }
+.opcion-ex { display:flex; align-items:center; gap:14px; padding:16px; border-radius:16px; border:2px solid #E5E7EB; background:#fff; cursor:pointer; transition:all 0.2s; }
+.opcion-ex:hover { border-color:#6B5CFF; }
+.opcion-ex .letra { width:36px; height:36px; border-radius:50%; background:#F3F4F6; display:flex; justify-content:center; align-items:center; font-size:15px; font-weight:800; color:#6B7280; flex-shrink:0; }
+.opcion-ex .texto { font-size:15px; font-weight:600; color:#374151; }
+
+.opcion-ex.correcta { border-color:#22C55E; background:#F0FDF4; }
+.opcion-ex.correcta .letra { background:#22C55E; color:#fff; }
+.opcion-ex.incorrecta { border-color:#EF4444; background:#FEF2F2; }
+.opcion-ex.incorrecta .letra { background:#EF4444; color:#fff; }
+.opcion-ex.selected { border-color:#6B5CFF; background:#F5F3FF; }
+.opcion-ex.selected .letra { background:#6B5CFF; color:#fff; }
+
+/* NAVEGACIÓN EXAMEN */
+.exam-nav { display:flex; justify-content:space-between; align-items:center; margin-top:20px; }
+.exam-nav-btn { padding:12px 24px; border-radius:14px; border:none; font-size:14px; font-weight:700; cursor:pointer; transition:transform 0.2s; }
+.exam-nav-btn:active { transform:scale(0.97); }
+.btn-atras { background:#F3F4F6; color:#6B7280; }
+.btn-siguiente { background:linear-gradient(135deg,#6B5CFF,#9B8FFF); color:#fff; }
+.btn-siguiente:disabled { opacity:0.5; cursor:not-allowed; }
+
+.progress-exam { width:100%; height:6px; background:#ECECFA; border-radius:30px; overflow:hidden; margin-bottom:24px; }
+.progress-exam-fill { height:100%; border-radius:30px; background:linear-gradient(90deg,#4E7BFF,#4167FF); transition:width 0.3s; }
+
+/* RESULTADOS */
+.resultados-card { background:#fff; border-radius:24px; padding:32px 24px; text-align:center; box-shadow:0 15px 40px rgba(112,115,255,0.1); display:none; }
+.resultados-card.active { display:block; }
+.resultado-icon { width:80px; height:80px; border-radius:50%; display:flex; justify-content:center; align-items:center; margin:0 auto 20px; font-size:36px; }
+.resultado-icon.oro { background:linear-gradient(135deg,#FFD700,#FFA500); color:#fff; box-shadow:0 8px 20px rgba(255,193,7,0.3); }
+.resultado-icon.plata { background:linear-gradient(135deg,#C0C0C0,#A0A0A0); color:#fff; box-shadow:0 8px 20px rgba(192,192,192,0.3); }
+.resultado-icon.bronce { background:linear-gradient(135deg,#CD7F32,#B87333); color:#fff; box-shadow:0 8px 20px rgba(205,127,50,0.3); }
+.resultado-score { font-size:48px; font-weight:800; color:#111827; margin-bottom:4px; }
+.resultado-label { font-size:16px; font-weight:600; color:#6B7280; margin-bottom:24px; }
+.resultado-detalles { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.detalle-item { background:#F9FAFB; border-radius:16px; padding:16px 8px; }
+.detalle-valor { font-size:22px; font-weight:800; color:#111827; }
+.detalle-label { font-size:12px; font-weight:600; color:#9CA3AF; margin-top:4px; }
+.resultado-btn { width:100%; padding:16px; border-radius:16px; border:none; font-size:16px; font-weight:700; cursor:pointer; }
+
+/* TAB BAR */
+.tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; height:88px; background:#fff; border-top-left-radius:30px; border-top-right-radius:30px; display:flex; justify-content:space-around; align-items:center; box-shadow:0 -10px 30px rgba(117,117,170,0.08); z-index:100; }
+.tab { display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0; width:60px; color:#A6A6BA; transition:0.3s; cursor:pointer; text-decoration:none; }
+.tab i { font-size:20px; }
+.tab span { font-size:11px; font-weight:700; }
+.tab.active { color:#6B5CFF; }
+
+@media(min-width:431px){ body { background:#e8e6f3; } .app { background:#F6F5FB; min-height:100vh; } }
+</style>
+
+<div class="app">
+
+  <header class="header">
+    <button class="back-btn" onclick="window.location.href='undecimo.html'">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <h1>Exámenes</h1>
+  </header>
+
+  <!-- LISTA DE EXÁMENES -->
+  <div id="listaExamenes">
+
+    <!-- EXAMEN 1 - FÍSICA -->
+    <div class="examen-card" data-examen="fisica1">
+      <div class="examen-header">
+        <div class="examen-icon icon-fisica"><i class="fa-solid fa-atom"></i></div>
+        <div>
+          <div class="examen-title">Física: Cinemática</div>
+          <div class="examen-subtitle">Movimiento rectilíneo y caída libre</div>
+        </div>
+      </div>
+      <div class="examen-meta">
+        <div class="examen-meta-item"><i class="fa-solid fa-circle-question"></i> 5 preguntas</div>
+        <div class="examen-meta-item"><i class="fa-solid fa-clock"></i> 15 min</div>
+        <div class="examen-meta-item"><i class="fa-solid fa-bolt"></i> 50 XP</div>
+      </div>
+      <button class="examen-btn btn-iniciar" onclick="iniciarExamen('fisica1')">Iniciar examen</button>
+    </div>
+
+    <!-- EXAMEN 2 - QUÍMICA -->
+    <div class="examen-card" data-examen="quimica1">
+      <div class="examen-header">
+        <div class="examen-icon icon-quimica"><i class="fa-solid fa-flask"></i></div>
+        <div>
+          <div class="examen-title">Química: Estequiometría</div>
+          <div class="examen-subtitle">Moles, masa molar y balanceo</div>
+        </div>
+      </div>
+      <div class="examen-meta">
+        <div class="examen-meta-item"><i class="fa-solid fa-circle-question"></i> 5 preguntas</div>
+        <div class="examen-meta-item"><i class="fa-solid fa-clock"></i> 15 min</div>
+        <div class="examen-meta-item"><i class="fa-solid fa-bolt"></i> 50 XP</div>
+      </div>
+      <button class="examen-btn btn-iniciar" onclick="iniciarExamen('quimica1')">Iniciar examen</button>
+    </div>
+
+    <!-- EXAMEN 3 - MATEMÁTICA -->
+    <div class="examen-card" data-examen="mate1">
+      <div class="examen-header">
+        <div class="examen-icon icon-mate"><i class="fa-solid fa-square-root-variable"></i></div>
+        <div>
+          <div class="examen-title">Matemática: Derivadas</div>
+          <div class="examen-subtitle">Reglas básicas y regla de la cadena</div>
+        </div>
+      </div>
+      <div class="examen-meta">
+        <div class="examen-meta-item"><i class="fa-solid fa-circle-question"></i> 5 preguntas</div>
+        <div class="examen-meta-item"><i class="fa-solid fa-clock"></i> 15 min</div>
+        <div class="examen-meta-item"><i class="fa-solid fa-bolt"></i> 50 XP</div>
+      </div>
+      <button class="examen-btn btn-iniciar" onclick="iniciarExamen('mate1')">Iniciar examen</button>
+    </div>
+
+  </div>
+
+  <!-- CUESTIONARIO -->
+  <div id="cuestionario" class="cuestionario">
+    <div class="progress-exam"><div class="progress-exam-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="pregunta-num" id="preguntaNum">Pregunta 1 de 5</div>
+    <div class="pregunta-texto" id="preguntaTexto">Cargando...</div>
+    <div class="opciones-examen" id="opcionesContainer"></div>
+    <div class="exam-nav">
+      <button class="exam-nav-btn btn-atras" id="btnAtras" onclick="preguntaAnterior()" style="visibility:hidden">Anterior</button>
+      <button class="exam-nav-btn btn-siguiente" id="btnSiguiente" onclick="preguntaSiguiente()" disabled>Siguiente</button>
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div id="resultados" class="resultados-card">
+    <div class="resultado-icon" id="resultadoIcon"><i class="fa-solid fa-trophy"></i></div>
+    <div class="resultado-score" id="resultadoScore">4/5</div>
+    <div class="resultado-label" id="resultadoLabel">¡Buen trabajo!</div>
+    <div class="resultado-detalles">
+      <div class="detalle-item">
+        <div class="detalle-valor" id="detCorrectas">4</div>
+        <div class="detalle-label">Correctas</div>
+      </div>
+      <div class="detalle-item">
+        <div class="detalle-valor" id="detIncorrectas">1</div>
+        <div class="detalle-label">Incorrectas</div>
+      </div>
+      <div class="detalle-item">
+        <div class="detalle-valor" id="detXP">+40</div>
+        <div class="detalle-label">XP ganados</div>
+      </div>
+    </div>
+    <button class="resultado-btn btn-iniciar" onclick="volverLista()">Volver a exámenes</button>
+  </div>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+  <div class="tab" data-page="inicio" onclick="window.location.href='undecimo.html'"><i class="fa-solid fa-house"></i><span>Inicio</span></div>
+  <div class="tab" data-page="explorar"><i class="fa-solid fa-magnifying-glass"></i><span>Explorar</span></div>
+  <div class="tab" data-page="miestudio"><i class="fa-solid fa-book-open"></i><span>Mi estudio</span></div>
+  <div class="tab" data-page="progreso"><i class="fa-solid fa-chart-column"></i><span>Progreso</span></div>
+  <div class="tab" data-page="perfil" onclick="window.location.href='perfil.html'"><i class="fa-regular fa-user"></i><span>Perfil</span></div>
+</nav>
+
+<script>
+const bancos = {
+  fisica1: [
+    { pregunta: "Un auto parte del reposo y acelera uniformemente a 2 m/s². ¿Qué velocidad lleva después de 5 segundos?", opciones: ["5 m/s","10 m/s","12 m/s","20 m/s"], correcta: 1, explicacion: "v = v₀ + at = 0 + 2×5 = 10 m/s" },
+    { pregunta: "¿Cuál es la aceleración de un cuerpo que cae libremente cerca de la superficie terrestre?", opciones: ["5 m/s²","9.8 m/s²","10 m/s²","15 m/s²"], correcta: 1, explicacion: "g ≈ 9.8 m/s² (aceptamos 10 m/s² como aproximación)" },
+    { pregunta: "Un proyectil se lanza verticalmente hacia arriba con v₀ = 30 m/s. ¿Cuánto tiempo tarda en alcanzar su altura máxima? (g=10)", opciones: ["2 s","3 s","4 s","6 s"], correcta: 1, explicacion: "v = v₀ - gt → 0 = 30 - 10t → t = 3 s" },
+    { pregunta: "La distancia recorrida por un objeto en MRU se calcula con:", opciones: ["d = v/t","d = v·t","d = a·t²","d = v²/t"], correcta: 1, explicacion: "En MRU: d = v × t" },
+    { pregunta: "Si un cuerpo se mueve con velocidad constante de 20 m/s durante 10 s, ¿qué distancia recorre?", opciones: ["100 m","200 m","400 m","500 m"], correcta: 1, explicacion: "d = v·t = 20×10 = 200 m" }
+  ],
+  quimica1: [
+    { pregunta: "¿Cuántos moles hay en 90 g de agua (H₂O)? Masa molar = 18 g/mol", opciones: ["3 moles","4 moles","5 moles","6 moles"], correcta: 2, explicacion: "n = 90/18 = 5 moles" },
+    { pregunta: "Balancea: __Fe + __O₂ → __Fe₂O₃. ¿Cuál es el coeficiente del O₂?", opciones: ["2","3","4","5"], correcta: 1, explicacion: "4Fe + 3O₂ → 2Fe₂O₃. El coeficiente del O₂ es 3." },
+    { pregunta: "¿Cuál es la masa molar del CO₂? (C=12, O=16)", opciones: ["28 g/mol","32 g/mol","44 g/mol","56 g/mol"], correcta: 2, explicacion: "12 + 2×16 = 44 g/mol" },
+    { pregunta: "En la reacción: 2H₂ + O₂ → 2H₂O, si reaccionan 4 moles de H₂, ¿cuántos moles de H₂O se forman?", opciones: ["2 moles","4 moles","6 moles","8 moles"], correcta: 1, explicacion: "La relación es 2:2 = 1:1 → 4 moles de H₂O" },
+    { pregunta: "¿Qué tipo de enlace une dos átomos de hidrógeno en la molécula H₂?", opciones: ["Iónico","Covalente","Metálico","Van der Waals"], correcta: 1, explicacion: "H-H comparten electrones → enlace covalente" }
+  ],
+  mate1: [
+    { pregunta: "¿Cuál es la derivada de f(x) = x³?", opciones: ["3x²","x²","3x","x³"], correcta: 0, explicacion: "d/dx(x³) = 3x²" },
+    { pregunta: "La derivada de f(x) = 5x + 2 es:", opciones: ["5x","5","2","5x+2"], correcta: 1, explicacion: "d/dx(5x) = 5, d/dx(2) = 0 → f'(x) = 5" },
+    { pregunta: "Si f(x) = x²·eˣ, ¿cuál es f'(x)? (regla del producto)", opciones: ["2x·eˣ","x²·eˣ","2x·eˣ + x²·eˣ","2x + eˣ"], correcta: 2, explicacion: "f' = 2x·eˣ + x²·eˣ = eˣ(2x + x²)" },
+    { pregunta: "¿Cuál es la derivada de f(x) = sen(x)?", opciones: ["cos(x)","-cos(x)","-sen(x)","cos²(x)"], correcta: 0, explicacion: "d/dx(sen x) = cos x" },
+    { pregunta: "La integral de 2x dx es:", opciones: ["x² + C","2x² + C","x + C","2 + C"], correcta: 0, explicacion: "∫2x dx = x² + C" }
+  ]
+};
+
+let examenActual = null;
+let preguntas = [];
+let respuestas = [];
+let preguntaIndex = 0;
+
+function iniciarExamen(id) {
+  examenActual = id;
+  preguntas = bancos[id];
+  respuestas = new Array(preguntas.length).fill(null);
+  preguntaIndex = 0;
+  document.getElementById('listaExamenes').style.display = 'none';
+  document.getElementById('cuestionario').classList.add('active');
+  document.getElementById('resultados').classList.remove('active');
+  mostrarPregunta();
+}
+
+function mostrarPregunta() {
+  const p = preguntas[preguntaIndex];
+  document.getElementById('preguntaNum').textContent = `Pregunta ${preguntaIndex + 1} de ${preguntas.length}`;
+  document.getElementById('preguntaTexto').textContent = p.pregunta;
+  document.getElementById('progressFill').style.width = `${((preguntaIndex + 1) / preguntas.length) * 100}%`;
+
+  const container = document.getElementById('opcionesContainer');
+  container.innerHTML = '';
+
+  p.opciones.forEach((op, i) => {
+    const div = document.createElement('div');
+    div.className = 'opcion-ex';
+    div.innerHTML = `<div class="letra">${String.fromCharCode(65 + i)}</div><span class="texto">${op}</span>`;
+    div.onclick = () => seleccionarOpcion(i, div);
+    container.appendChild(div);
+  });
+
+  // Restaurar selección previa
+  if (respuestas[preguntaIndex] !== null) {
+    const opciones = container.querySelectorAll('.opcion-ex');
+    seleccionarOpcion(respuestas[preguntaIndex], opciones[respuestas[preguntaIndex]], false);
+  }
+
+  document.getElementById('btnAtras').style.visibility = preguntaIndex === 0 ? 'hidden' : 'visible';
+  document.getElementById('btnSiguiente').textContent = preguntaIndex === preguntas.length - 1 ? 'Finalizar' : 'Siguiente';
+  document.getElementById('btnSiguiente').disabled = respuestas[preguntaIndex] === null;
+}
+
+function seleccionarOpcion(index, el, guardar = true) {
+  const container = document.getElementById('opcionesContainer');
+  container.querySelectorAll('.opcion-ex').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  if (guardar) {
+    respuestas[preguntaIndex] = index;
+    document.getElementById('btnSiguiente').disabled = false;
+  }
+}
+
+function preguntaSiguiente() {
+  if (preguntaIndex < preguntas.length - 1) {
+    preguntaIndex++;
+    mostrarPregunta();
+  } else {
+    mostrarResultados();
+  }
+}
+
+function preguntaAnterior() {
+  if (preguntaIndex > 0) {
+    preguntaIndex--;
+    mostrarPregunta();
+  }
+}
+
+function mostrarResultados() {
+  document.getElementById('cuestionario').classList.remove('active');
+  document.getElementById('resultados').classList.add('active');
+
+  let correctas = 0;
+  respuestas.forEach((r, i) => {
+    if (r === preguntas[i].correcta) correctas++;
+  });
+  const incorrectas = preguntas.length - correctas;
+  const porcentaje = (correctas / preguntas.length) * 100;
+  const xp = correctas * 10;
+
+  document.getElementById('resultadoScore').textContent = `${correctas}/${preguntas.length}`;
+  document.getElementById('detCorrectas').textContent = correctas;
+  document.getElementById('detIncorrectas').textContent = incorrectas;
+  document.getElementById('detXP').textContent = `+${xp}`;
+
+  const icon = document.getElementById('resultadoIcon');
+  const label = document.getElementById('resultadoLabel');
+
+  if (porcentaje >= 80) {
+    icon.className = 'resultado-icon oro';
+    icon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+    label.textContent = '¡Excelente! 🏆';
+  } else if (porcentaje >= 60) {
+    icon.className = 'resultado-icon plata';
+    icon.innerHTML = '<i class="fa-solid fa-medal"></i>';
+    label.textContent = '¡Buen trabajo! 🥈';
+  } else {
+    icon.className = 'resultado-icon bronce';
+    icon.innerHTML = '<i class="fa-solid fa-star"></i>';
+    label.textContent = '¡Sigue practicando! 💪';
+  }
+}
+
+function volverLista() {
+  document.getElementById('resultados').classList.remove('active');
+  document.getElementById('listaExamenes').style.display = 'block';
+}
+</script>
+</body>
+</html>

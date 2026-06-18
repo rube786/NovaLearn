@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Progreso - Undécimo</title>
+  <link rel="stylesheet" href="progreso.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Urbanist',sans-serif;
+}
+
+body{
+    background:#F6F5FB;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app{
+    width:100%;
+    max-width:430px;
+    padding: 24px 18px 100px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header-progreso{
+    margin-bottom: 24px;
+}
+
+.header-progreso h1{
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.5px;
+}
+
+/* =========================
+   STATS GRID
+========================= */
+
+.stats-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card{
+    background: #fff;
+    border-radius: 20px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(112,115,255,0.05);
+    text-align: center;
+}
+
+.circular-card{
+    grid-row: span 2;
+    grid-column: 1;
+    justify-content: center;
+    position: relative;
+}
+
+.stat-number{
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.stat-label{
+    font-size: 11px;
+    font-weight: 600;
+    color: #9CA3AF;
+    line-height: 1.4;
+}
+
+/* =========================
+   CIRCULAR PROGRESS
+========================= */
+
+.circular-progress{
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 8px;
+}
+
+.progress-ring{
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bg{
+    fill: none;
+    stroke: #ECECFA;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.progress-ring-fill{
+    fill: none;
+    stroke: #3F8CFF;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.circular-text{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.circular-percent{
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.circular-label{
+    font-size: 11px;
+    font-weight: 600;
+    color: #9CA3AF;
+    text-align: center;
+}
+
+/* =========================
+   TROPHY
+========================= */
+
+.trophy-section{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -80px;
+    margin-bottom: 20px;
+    padding-right: 10px;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.trophy-img{
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(255, 193, 7, 0.3));
+}
+
+/* =========================
+   RENDIMIENTO
+========================= */
+
+.rendimiento-section{
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(112,115,255,0.05);
+}
+
+.section-title{
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+}
+
+.materias-rendimiento{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.rendimiento-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rendimiento-icono{
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.rendimiento-icono img{
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.fisica-bg{
+    background: linear-gradient(135deg, #3F8CFF, #246BFD);
+}
+
+.quimica-bg{
+    background: linear-gradient(135deg, #3BE2D0, #16C6B4);
+}
+
+.matematica-bg{
+    background: linear-gradient(135deg, #B96CFF, #7C52FF);
+}
+
+.rendimiento-info{
+    flex-shrink: 0;
+    min-width: 80px;
+}
+
+.rendimiento-nombre{
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.rendimiento-barra-container{
+    flex: 1;
+    min-width: 0;
+}
+
+.rendimiento-barra{
+    width: 100%;
+    height: 6px;
+    background: #ECECFA;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.rendimiento-progreso{
+    height: 100%;
+    border-radius: 30px;
+    transition: width 0.8s ease;
+}
+
+.fisica-progreso{
+    background: linear-gradient(90deg, #3F8CFF, #246BFD);
+}
+
+.quimica-progreso{
+    background: linear-gradient(90deg, #3BE2D0, #16C6B4);
+}
+
+.matematica-progreso{
+    background: linear-gradient(90deg, #B96CFF, #7C52FF);
+}
+
+.rendimiento-porcentaje{
+    font-size: 14px;
+    font-weight: 700;
+    color: #6B7280;
+    flex-shrink: 0;
+    min-width: 36px;
+    text-align: right;
+}
+
+/* =========================
+   TAB BAR
+========================= */
+
+.tabbar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform: translateX(-50%);
+
+    width:100%;
+    max-width: 430px;
+    height:88px;
+
+    background:#fff;
+
+    border-top-left-radius:30px;
+    border-top-right-radius:30px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:
+    0 -10px 30px rgba(117,117,170,0.08);
+    z-index: 100;
+}
+
+.tab{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding: 8px 0;
+    width: 60px;
+
+    color:#A6A6BA;
+    transition:0.3s;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tab i{
+    font-size:20px;
+}
+
+.tab span{
+    font-size:11px;
+    font-weight:700;
+}
+
+.tab.active{
+    color:#6B5CFF;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:390px){
+    .stats-grid{
+        gap: 10px;
+    }
+    .stat-card{
+        padding: 14px 10px;
+    }
+    .stat-number{
+        font-size: 20px;
+    }
+    .circular-progress{
+        width: 80px;
+        height: 80px;
+    }
+    .circular-percent{
+        font-size: 18px;
+    }
+    .trophy-img{
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media(min-width:431px){
+    body {
+        background: #e8e6f3;
+    }
+    .app {
+        background: #F6F5FB;
+        min-height: 100vh;
+    }
+}
+</style>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header-progreso">
+    <h1>Progreso</h1>
+  </header>
+
+  <!-- STATS CARDS -->
+  <section class="stats-grid">
+
+    <!-- CIRCULAR PROGRESS -->
+    <div class="stat-card circular-card">
+      <div class="circular-progress">
+        <svg class="progress-ring" viewBox="0 0 120 120">
+          <circle class="progress-ring-bg" cx="60" cy="60" r="50"/>
+          <circle class="progress-ring-fill" cx="60" cy="60" r="50" style="stroke-dasharray: 251.2; stroke-dashoffset: 55.26;"/>
+        </svg>
+        <div class="circular-text">
+          <span class="circular-percent">78%</span>
+        </div>
+      </div>
+      <p class="circular-label">Progreso general</p>
+    </div>
+
+    <!-- STAT 1 -->
+    <div class="stat-card">
+      <span class="stat-number">32</span>
+      <span class="stat-label">Horas de<br>estudio</span>
+    </div>
+
+    <!-- STAT 2 -->
+    <div class="stat-card">
+      <span class="stat-number">128</span>
+      <span class="stat-label">Ejercicios<br>completados</span>
+    </div>
+
+    <!-- STAT 3 -->
+    <div class="stat-card">
+      <span class="stat-number">12</span>
+      <span class="stat-label">Exámenes<br>aprobados</span>
+    </div>
+
+  </section>
+
+  <!-- TROPHY -->
+  <div class="trophy-section">
+    <img src="asset/Images/trosin.png" alt="Trofeo" class="trophy-img">
+  </div>
+
+  <!-- RENDIMIENTO POR MATERIA -->
+  <section class="rendimiento-section">
+    <h2 class="section-title">Rendimiento por materia</h2>
+
+    <div class="materias-rendimiento">
+
+      <!-- FISICA -->
+      <div class="rendimiento-item">
+        <div class="rendimiento-icono fisica-bg">
+          <img src="asset/Images/fis.png" alt="Física">
+        </div>
+        <div class="rendimiento-info">
+          <span class="rendimiento-nombre">Física</span>
+        </div>
+        <div class="rendimiento-barra-container">
+          <div class="rendimiento-barra">
+            <div class="rendimiento-progreso fisica-progreso" style="width:78%"></div>
+          </div>
+        </div>
+        <div class="rendimiento-porcentaje">78%</div>
+      </div>
+
+      <!-- QUIMICA -->
+      <div class="rendimiento-item">
+        <div class="rendimiento-icono quimica-bg">
+          <img src="asset/Images/quins.png" alt="Química">
+        </div>
+        <div class="rendimiento-info">
+          <span class="rendimiento-nombre">Química</span>
+        </div>
+        <div class="rendimiento-barra-container">
+          <div class="rendimiento-barra">
+            <div class="rendimiento-progreso quimica-progreso" style="width:62%"></div>
+          </div>
+        </div>
+        <div class="rendimiento-porcentaje">62%</div>
+      </div>
+
+      <!-- MATEMATICA -->
+      <div class="rendimiento-item">
+        <div class="rendimiento-icono matematica-bg">
+          <img src="asset/Images/matsin.png" alt="Matemática">
+        </div>
+        <div class="rendimiento-info">
+          <span class="rendimiento-nombre">Matemática</span>
+        </div>
+        <div class="rendimiento-barra-container">
+          <div class="rendimiento-barra">
+            <div class="rendimiento-progreso matematica-progreso" style="width:85%"></div>
+          </div>
+        </div>
+        <div class="rendimiento-porcentaje">85%</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+
+  <div class="tab" data-page="inicio">
+    <i class="fa-solid fa-house"></i>
+    <span>Inicio</span>
+  </div>
+
+  <div class="tab" data-page="explorar">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Explorar</span>
+  </div>
+
+  <div class="tab" data-page="miestudio">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Mi estudio</span>
+  </div>
+
+  <div class="tab active" data-page="progreso">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Progreso</span>
+  </div>
+
+  <div class="tab" data-page="perfil">
+    <i class="fa-regular fa-user"></i>
+    <span>Perfil</span>
+  </div>
+
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Tab navigation
+    const tabs = document.querySelectorAll('.tab');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const page = this.dataset.page;
+
+            if (page === 'inicio') {
+                window.location.href = 'undecimo.html';
+            } else if (page === 'miestudio') 
+            {
+                window.location.href = 'miestudio.html';
+            }
+             else if (page == 'perfil'){
+                window.location.href = 'Perfil.html';
+            } 
+            else if (page == 'progreso'){
+                window.location.href = 'progreso.html';
+            }
+             else if (page == 'explorar'){
+                window.location.href = 'explorar.html';
+            }
+
+            else if (page === 'progreso') {
+                // Ya estamos aquí
+                return;
+            }
+
+             else {
+                console.log('Navegando a:', page);
+            }
+        });
+    });
+
+    // Animar barras de progreso al cargar
+    const progressBars = document.querySelectorAll('.rendimiento-progreso');
+    progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 300);
+    });
+
+    // Animar círculo de progreso
+    const circleFill = document.querySelector('.progress-ring-fill');
+    if (circleFill) {
+        const finalOffset = 55.26;
+        circleFill.style.strokeDashoffset = '251.2';
+        setTimeout(() => {
+            circleFill.style.strokeDashoffset = finalOffset;
+        }, 500);
+    }
+});
+</script>
+</body>
+</html>

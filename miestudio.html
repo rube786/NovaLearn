@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mi estudio - Undécimo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Urbanist',sans-serif;
+}
+
+body{
+    background:#F6F5FB;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app{
+    width:100%;
+    max-width:430px;
+    padding: 24px 18px 100px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header-mestudio{
+    margin-bottom: 24px;
+}
+
+.header-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.back-btn{
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(123,97,255,0.08);
+    text-decoration: none;
+    color: #1B1B1B;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.back-btn:active{
+    transform: scale(0.95);
+}
+
+.header-top h1{
+    flex: 1;
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* =========================
+   CALENDARIO
+========================= */
+
+.calendario-section{
+    margin-bottom: 28px;
+}
+
+.dias-semana{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 4px;
+}
+
+.dia-header{
+    width: 40px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9CA3AF;
+}
+
+.dias-numeros{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.dia-numero{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.dia-numero:hover{
+    background: #ECECFA;
+}
+
+.dia-numero.activo{
+    background: #6B5CFF;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(107, 92, 255, 0.3);
+}
+
+/* =========================
+   TIEMPO DE ESTUDIO
+========================= */
+
+.tiempo-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px rgba(112,115,255,0.05);
+}
+
+.tiempo-info h2{
+    font-size: 13px;
+    font-weight: 600;
+    color: #9CA3AF;
+    margin-bottom: 8px;
+}
+
+.tiempo-principal{
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.tiempo-horas{
+    font-size: 36px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -1px;
+}
+
+.tiempo-min{
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.tiempo-comparacion{
+    font-size: 13px;
+    font-weight: 600;
+    color: #22C55E;
+}
+
+.tiempo-grafico{
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 60px;
+}
+
+.barra{
+    width: 12px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #6B5CFF, #9B8FFF);
+    transition: height 0.6s ease;
+}
+
+.barra-1{
+    opacity: 0.5;
+}
+
+.barra-2{
+    opacity: 0.8;
+}
+
+.barra-3{
+    opacity: 1;
+}
+
+/* =========================
+   MIS MATERIAS
+========================= */
+
+.materias-section{
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(112,115,255,0.05);
+}
+
+.section-title-materias{
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+}
+
+.materias-lista{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.materia-item{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.materia-icono{
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.materia-icono img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.fisica-bg{
+    background: linear-gradient(135deg, #3F8CFF, #246BFD);
+}
+
+.quimica-bg{
+    background: linear-gradient(135deg, #3BE2D0, #16C6B4);
+}
+
+.matematica-bg{
+    background: linear-gradient(135deg, #B96CFF, #7C52FF);
+}
+
+.materia-info{
+    flex-shrink: 0;
+    min-width: 90px;
+}
+
+.materia-nombre{
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.materia-barra-container{
+    flex: 1;
+    min-width: 0;
+}
+
+.materia-barra{
+    width: 100%;
+    height: 6px;
+    background: #ECECFA;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.materia-progreso{
+    height: 100%;
+    border-radius: 30px;
+    transition: width 0.6s ease;
+}
+
+.fisica-progreso{
+    background: linear-gradient(90deg, #3F8CFF, #246BFD);
+}
+
+.quimica-progreso{
+    background: linear-gradient(90deg, #3BE2D0, #16C6B4);
+}
+
+.matematica-progreso{
+    background: linear-gradient(90deg, #B96CFF, #7C52FF);
+}
+
+.materia-porcentaje{
+    font-size: 14px;
+    font-weight: 700;
+    color: #6B7280;
+    flex-shrink: 0;
+    min-width: 36px;
+    text-align: right;
+}
+
+/* =========================
+   TAB BAR
+========================= */
+
+.tabbar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform: translateX(-50%);
+
+    width:100%;
+    max-width: 430px;
+    height:88px;
+
+    background:#fff;
+
+    border-top-left-radius:30px;
+    border-top-right-radius:30px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:
+    0 -10px 30px rgba(117,117,170,0.08);
+    z-index: 100;
+}
+
+.tab{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding: 8px 0;
+    width: 60px;
+
+    color:#A6A6BA;
+    transition:0.3s;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tab i{
+    font-size:20px;
+}
+
+.tab span{
+    font-size:11px;
+    font-weight:700;
+}
+
+.tab.active{
+    color:#6B5CFF;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:390px){
+    .tiempo-horas{
+        font-size: 32px;
+    }
+    .tiempo-min{
+        font-size: 20px;
+    }
+    .dia-numero{
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+    .dia-header{
+        width: 36px;
+        font-size: 11px;
+    }
+}
+
+@media(min-width:431px){
+    body {
+        background: #e8e6f3;
+    }
+    .app {
+        background: #F6F5FB;
+        min-height: 100vh;
+    }
+}
+    </style>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header-mestudio">
+    <div class="header-top">
+      <a href="undecimo.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <h1>Mi estudio</h1>
+      <div style="width:42px;"></div> <!-- Spacer para centrar -->
+    </div>
+  </header>
+
+  <!-- CALENDARIO -->
+  <section class="calendario-section">
+    <div class="dias-semana">
+      <div class="dia-header">L</div>
+      <div class="dia-header">M</div>
+      <div class="dia-header">M</div>
+      <div class="dia-header">J</div>
+      <div class="dia-header">V</div>
+      <div class="dia-header">S</div>
+      <div class="dia-header">D</div>
+    </div>
+    <div class="dias-numeros">
+      <div class="dia-numero">13</div>
+      <div class="dia-numero">14</div>
+      <div class="dia-numero activo">15</div>
+      <div class="dia-numero">16</div>
+      <div class="dia-numero">17</div>
+      <div class="dia-numero">18</div>
+      <div class="dia-numero">19</div>
+    </div>
+  </section>
+
+  <!-- TIEMPO DE ESTUDIO -->
+  <section class="tiempo-section">
+    <div class="tiempo-info">
+      <h2>Tiempo de estudio hoy</h2>
+      <div class="tiempo-principal">
+        <span class="tiempo-horas">2h</span>
+        <span class="tiempo-min">35m</span>
+      </div>
+      <p class="tiempo-comparacion">+20m vs ayer</p>
+    </div>
+    <div class="tiempo-grafico">
+      <div class="barra barra-1" style="height: 40%"></div>
+      <div class="barra barra-2" style="height: 70%"></div>
+      <div class="barra barra-3" style="height: 55%"></div>
+    </div>
+  </section>
+
+  <!-- MIS MATERIAS -->
+  <section class="materias-section">
+    <h2 class="section-title-materias">Mis materias</h2>
+
+    <div class="materias-lista">
+
+      <!-- FISICA -->
+      <div class="materia-item">
+        <div class="materia-icono fisica-bg">
+          <img src="asset/Images/fis.png" alt="Física">
+        </div>
+        <div class="materia-info">
+          <span class="materia-nombre">Física</span>
+        </div>
+        <div class="materia-barra-container">
+          <div class="materia-barra">
+            <div class="materia-progreso fisica-progreso" style="width:65%"></div>
+          </div>
+        </div>
+        <div class="materia-porcentaje">65%</div>
+      </div>
+
+      <!-- QUIMICA -->
+      <div class="materia-item">
+        <div class="materia-icono quimica-bg">
+          <img src="asset/Images/quins.png" alt="Química">
+        </div>
+        <div class="materia-info">
+          <span class="materia-nombre">Química</span>
+        </div>
+        <div class="materia-barra-container">
+          <div class="materia-barra">
+            <div class="materia-progreso quimica-progreso" style="width:40%"></div>
+          </div>
+        </div>
+        <div class="materia-porcentaje">40%</div>
+      </div>
+
+      <!-- MATEMATICA -->
+      <div class="materia-item">
+        <div class="materia-icono matematica-bg">
+          <img src="asset/Images/matsin.png" alt="Matemática">
+        </div>
+        <div class="materia-info">
+          <span class="materia-nombre">Matemática</span>
+        </div>
+        <div class="materia-barra-container">
+          <div class="materia-barra">
+            <div class="materia-progreso matematica-progreso" style="width:70%"></div>
+          </div>
+        </div>
+        <div class="materia-porcentaje">70%</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+
+  <div class="tab" data-page="inicio">
+    <i class="fa-solid fa-house"></i>
+    <span>Inicio</span>
+  </div>
+
+  <div class="tab" data-page="explorar">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Explorar</span>
+  </div>
+
+  <div class="tab active" data-page="mestudio">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Mi estudio</span>
+  </div>
+
+  <div class="tab" data-page="progreso">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Progreso</span>
+  </div>
+
+  <div class="tab" data-page="perfil">
+    <i class="fa-regular fa-user"></i>
+    <span>Perfil</span>
+  </div>
+
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Tab navigation
+    const tabs = document.querySelectorAll('.tab');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const page = this.dataset.page;
+
+            if (page === 'inicio') {
+                window.location.href = 'undecimo.html';
+            } else if (page === 'mestudio') {
+                // Ya estamos aquí
+                return;
+            } else if (page === 'progreso') {
+                window.location.href = 'progreso.html';
+            }
+              else if (page === 'perfil') {
+                window.location.href = 'Perfil.html';
+            } 
+            else if (page == 'explorar'){
+                window.location.href = 'explorar.html';
+            }
+             else {
+                console.log('Navegando a:', page);
+            }
+        });
+    });
+
+    // Calendario - seleccionar día
+    const diasNumeros = document.querySelectorAll('.dia-numero');
+    diasNumeros.forEach(dia => {
+        dia.addEventListener('click', function() {
+            diasNumeros.forEach(d => d.classList.remove('activo'));
+            this.classList.add('activo');
+            console.log('Día seleccionado:', this.textContent);
+        });
+    });
+
+    // Materias click
+    const materiaItems = document.querySelectorAll('.materia-item');
+    materiaItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const materia = this.querySelector('.materia-nombre').textContent;
+            if (materia === 'Física') {
+                window.location.href = 'fisica.html';
+            } else {
+                console.log('Materia seleccionada:', materia);
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>

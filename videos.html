@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Videos - NovaLearn</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Urbanist',sans-serif; }
+
+body { background:#F6F5FB; display:flex; justify-content:center; min-height:100vh; overflow-x:hidden; -webkit-tap-highlight-color: transparent; }
+
+.app { width:100%; max-width:430px; padding:24px 18px 120px; }
+
+/* HEADER */
+.header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+.back-btn { width:42px; height:42px; background:#fff; border:none; border-radius:15px; display:flex; justify-content:center; align-items:center; box-shadow:0 10px 30px rgba(123,97,255,0.08); cursor:pointer; transition:transform 0.2s; }
+.back-btn:active { transform:scale(0.95); }
+.back-btn i { font-size:18px; color:#1B1B1B; }
+.header h1 { font-size:24px; font-weight:800; color:#111827; letter-spacing:-0.5px; flex:1; }
+
+/* FILTROS */
+.filtros { display:flex; gap:10px; margin-bottom:24px; overflow-x:auto; padding-bottom:4px; }
+.filtros::-webkit-scrollbar { display:none; }
+.filtro { padding:10px 18px; border-radius:30px; border:1.5px solid #E2E8F0; background:#fff; font-size:14px; font-weight:700; color:#6B7280; cursor:pointer; white-space:nowrap; transition:all 0.2s; }
+.filtro.active { background:#6B5CFF; color:#fff; border-color:#6B5CFF; }
+
+/* VIDEO CARD */
+.video-card { background:#fff; border-radius:24px; overflow:hidden; margin-bottom:18px; box-shadow:0 10px 30px rgba(112,115,255,0.06); }
+.video-thumbnail { position:relative; width:100%; height:200px; background:linear-gradient(135deg,#667eea,#764ba2); display:flex; justify-content:center; align-items:center; }
+.video-thumbnail.fisica { background:linear-gradient(135deg,#3F8CFF,#246BFD); }
+.video-thumbnail.quimica { background:linear-gradient(135deg,#3BE2D0,#16C6B4); }
+.video-thumbnail.mate { background:linear-gradient(135deg,#B96CFF,#7C52FF); }
+
+.play-btn { width:60px; height:60px; background:rgba(255,255,255,0.25); backdrop-filter:blur(10px); border-radius:50%; display:flex; justify-content:center; align-items:center; cursor:pointer; transition:transform 0.2s; }
+.play-btn:active { transform:scale(0.9); }
+.play-btn i { font-size:24px; color:#fff; margin-left:4px; }
+
+.video-duration { position:absolute; bottom:12px; right:12px; background:rgba(0,0,0,0.7); color:#fff; padding:4px 10px; border-radius:8px; font-size:12px; font-weight:700; }
+.video-tag { position:absolute; top:12px; left:12px; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:700; }
+.tag-fisica { background:#EFF6FF; color:#3B82F6; }
+.tag-quimica { background:#ECFDF5; color:#10B981; }
+.tag-mate { background:#F3E8FF; color:#8B5CF6; }
+
+.video-info { padding:18px; }
+.video-title { font-size:16px; font-weight:800; color:#111827; margin-bottom:6px; line-height:1.4; }
+.video-meta { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:#9CA3AF; }
+.video-meta i { font-size:12px; }
+.video-progress { margin-top:14px; }
+.progress-track { width:100%; height:5px; background:#ECECFA; border-radius:30px; overflow:hidden; }
+.progress-done { height:100%; border-radius:30px; background:linear-gradient(90deg,#4E7BFF,#4167FF); }
+.progress-label { display:flex; justify-content:space-between; margin-top:6px; font-size:12px; font-weight:700; color:#9CA3AF; }
+
+/* TAB BAR */
+.tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; height:88px; background:#fff; border-top-left-radius:30px; border-top-right-radius:30px; display:flex; justify-content:space-around; align-items:center; box-shadow:0 -10px 30px rgba(117,117,170,0.08); z-index:100; }
+.tab { display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0; width:60px; color:#A6A6BA; transition:0.3s; cursor:pointer; text-decoration:none; }
+.tab i { font-size:20px; }
+.tab span { font-size:11px; font-weight:700; }
+.tab.active { color:#6B5CFF; }
+
+@media(min-width:431px){ body { background:#e8e6f3; } .app { background:#F6F5FB; min-height:100vh; } }
+</style>
+
+<div class="app">
+
+  <header class="header">
+    <button class="back-btn" onclick="window.location.href='undecimo.html'">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <h1>Videos</h1>
+  </header>
+
+  <div class="filtros">
+    <div class="filtro active" data-materia="todos">Todos</div>
+    <div class="filtro" data-materia="fisica">Física</div>
+    <div class="filtro" data-materia="quimica">Química</div>
+    <div class="filtro" data-materia="mate">Matemática</div>
+  </div>
+
+  <!-- VIDEO 1 - FÍSICA -->
+  <div class="video-card" data-materia="fisica">
+    <div class="video-thumbnail fisica">
+      <span class="video-tag tag-fisica">Física</span>
+      <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      <span class="video-duration">12:45</span>
+    </div>
+    <div class="video-info">
+      <div class="video-title">Leyes de Newton explicadas con ejemplos</div>
+      <div class="video-meta"><i class="fa-solid fa-eye"></i> 24.5K vistas · <i class="fa-solid fa-star"></i> 4.9</div>
+      <div class="video-progress">
+        <div class="progress-track"><div class="progress-done" style="width:65%"></div></div>
+        <div class="progress-label"><span>65% visto</span><span>8:18 / 12:45</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO 2 - QUÍMICA -->
+  <div class="video-card" data-materia="quimica">
+    <div class="video-thumbnail quimica">
+      <span class="video-tag tag-quimica">Química</span>
+      <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      <span class="video-duration">18:30</span>
+    </div>
+    <div class="video-info">
+      <div class="video-title">Balanceo de ecuaciones químicas paso a paso</div>
+      <div class="video-meta"><i class="fa-solid fa-eye"></i> 18.2K vistas · <i class="fa-solid fa-star"></i> 4.8</div>
+      <div class="video-progress">
+        <div class="progress-track"><div class="progress-done" style="width:30%"></div></div>
+        <div class="progress-label"><span>30% visto</span><span>5:33 / 18:30</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO 3 - MATEMÁTICA -->
+  <div class="video-card" data-materia="mate">
+    <div class="video-thumbnail mate">
+      <span class="video-tag tag-mate">Matemática</span>
+      <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      <span class="video-duration">15:20</span>
+    </div>
+    <div class="video-info">
+      <div class="video-title">Derivadas: regla de la cadena fácil</div>
+      <div class="video-meta"><i class="fa-solid fa-eye"></i> 31.1K vistas · <i class="fa-solid fa-star"></i> 4.9</div>
+      <div class="video-progress">
+        <div class="progress-track"><div class="progress-done" style="width:0%"></div></div>
+        <div class="progress-label"><span>No iniciado</span><span>0:00 / 15:20</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO 4 - FÍSICA -->
+  <div class="video-card" data-materia="fisica">
+    <div class="video-thumbnail fisica">
+      <span class="video-tag tag-fisica">Física</span>
+      <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      <span class="video-duration">22:10</span>
+    </div>
+    <div class="video-info">
+      <div class="video-title">Movimiento parabólico: caída libre y tiro vertical</div>
+      <div class="video-meta"><i class="fa-solid fa-eye"></i> 15.8K vistas · <i class="fa-solid fa-star"></i> 4.7</div>
+      <div class="video-progress">
+        <div class="progress-track"><div class="progress-done" style="width:90%"></div></div>
+        <div class="progress-label"><span>90% visto</span><span>19:57 / 22:10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO 5 - QUÍMICA -->
+  <div class="video-card" data-materia="quimica">
+    <div class="video-thumbnail quimica">
+      <span class="video-tag tag-quimica">Química</span>
+      <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      <span class="video-duration">14:15</span>
+    </div>
+    <div class="video-info">
+      <div class="video-title">Enlaces químicos: iónico, covalente y metálico</div>
+      <div class="video-meta"><i class="fa-solid fa-eye"></i> 21.4K vistas · <i class="fa-solid fa-star"></i> 4.8</div>
+      <div class="video-progress">
+        <div class="progress-track"><div class="progress-done" style="width:45%"></div></div>
+        <div class="progress-label"><span>45% visto</span><span>6:24 / 14:15</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO 6 - MATEMÁTICA -->
+  <div class="video-card" data-materia="mate">
+    <div class="video-thumbnail mate">
+      <span class="video-tag tag-mate">Matemática</span>
+      <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+      <span class="video-duration">20:00</span>
+    </div>
+    <div class="video-info">
+      <div class="video-title">Integrales indefinidas: método de sustitución</div>
+      <div class="video-meta"><i class="fa-solid fa-eye"></i> 12.6K vistas · <i class="fa-solid fa-star"></i> 4.6</div>
+      <div class="video-progress">
+        <div class="progress-track"><div class="progress-done" style="width:10%"></div></div>
+        <div class="progress-label"><span>10% visto</span><span>2:00 / 20:00</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+  <div class="tab" data-page="inicio" onclick="window.location.href='undecimo.html'"><i class="fa-solid fa-house"></i><span>Inicio</span></div>
+  <div class="tab" data-page="explorar"><i class="fa-solid fa-magnifying-glass"></i><span>Explorar</span></div>
+  <div class="tab" data-page="miestudio"><i class="fa-solid fa-book-open"></i><span>Mi estudio</span></div>
+  <div class="tab" data-page="progreso"><i class="fa-solid fa-chart-column"></i><span>Progreso</span></div>
+  <div class="tab" data-page="perfil" onclick="window.location.href='perfil.html'"><i class="fa-regular fa-user"></i><span>Perfil</span></div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const filtros = document.querySelectorAll('.filtro');
+  const videos = document.querySelectorAll('.video-card');
+
+  filtros.forEach(f => {
+    f.addEventListener('click', function() {
+      filtros.forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      const materia = this.dataset.materia;
+      videos.forEach(v => {
+        v.style.display = (materia === 'todos' || v.dataset.materia === materia) ? 'block' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('.play-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      alert('Reproductor de video - Próximamente');
+    });
+  });
+});
+</script>
+</body>
+</html>

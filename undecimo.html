@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Undécimo</title>
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Urbanist',sans-serif;
+}
+
+body{
+    background:#F6F5FB;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app{
+    width:100%;
+    max-width:430px;
+    padding:24px 18px 120px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:20px;
+    gap: 12px;
+}
+
+.menu-btn,
+.notification-btn{
+    width:42px;
+    height:42px;
+    background:#fff;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:
+    0 10px 30px rgba(123,97,255,0.08);
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: none;
+}
+
+.menu-btn:active,
+.notification-btn:active{
+    transform: scale(0.95);
+}
+
+.menu-btn i,
+.notification-btn i{
+    font-size:18px;
+    color:#1B1B1B;
+}
+
+.user-info {
+    flex: 1;
+    text-align: left;
+}
+
+.user-info h1{
+    font-size:28px;
+    font-weight:800;
+    color:#111827;
+    letter-spacing:-1px;
+    line-height: 1.2;
+}
+
+.user-info p{
+    margin-top:6px;
+    color:#9A9AAF;
+    font-size:15px;
+    font-weight:500;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search{
+    margin-top:24px;
+    width:100%;
+    height:58px;
+    background:#fff;
+    border-radius:20px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    box-shadow:
+    0 10px 25px rgba(149,157,165,0.06);
+}
+
+.search i{
+    color:#B1B1C8;
+    font-size:16px;
+}
+
+.search input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:none;
+    font-size:15px;
+    color:#222;
+    font-weight:500;
+}
+
+.search input::placeholder{
+    color:#B9B9C9;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+.section{
+    margin-top: 32px;
+}
+
+.section-title{
+    margin-bottom:18px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.section-title h2{
+    font-size:22px;
+    color:#161616;
+    font-weight:800;
+    letter-spacing:-0.5px;
+}
+
+.section-title span{
+    color:#6E61FF;
+    font-weight:700;
+    font-size:14px;
+    cursor: pointer;
+}
+
+.challenge-progress {
+    color: #9A9AAF !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+/* =========================
+   SUBJECTS
+========================= */
+
+.subjects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.subject-card{
+    border-radius:24px;
+    padding:18px 14px 16px;
+    color:#fff;
+    min-height:180px;
+    position:relative;
+
+    box-shadow:
+    0 15px 35px rgba(100,100,255,0.16);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s;
+}
+
+.subject-card:active {
+    transform: scale(0.97);
+}
+
+/* COLORS */
+
+.physics{
+    background:
+    linear-gradient(180deg,#3F8CFF 0%, #246BFD 100%);
+}
+
+.chemistry{
+    background:
+    linear-gradient(180deg,#3BE2D0 0%, #16C6B4 100%);
+}
+
+.math{
+    background:
+    linear-gradient(180deg,#B96CFF 0%, #7C52FF 100%);
+}
+
+/* ICON */
+
+.subject-icon{
+    width:56px;
+    height:56px;
+    border-radius:18px;
+
+    background:
+    rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:16px;
+}
+
+.subject-icon img{
+    width:32px;
+    height:32px;
+    object-fit:contain;
+}
+
+/* TEXT */
+
+.subject-card h3{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:8px;
+    letter-spacing:-0.5px;
+}
+
+.subject-card p{
+    font-size:11px;
+    line-height:1.5;
+    font-weight:500;
+    opacity:0.95;
+}
+
+/* =========================
+   CONTINUE CARD
+========================= */
+
+.continue-card{
+    width:100%;
+    background:#fff;
+    border-radius:24px;
+    padding:18px;
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+    box-shadow:
+    0 12px 30px rgba(112,115,255,0.06);
+}
+
+.continue-icon{
+    width:56px;
+    height:56px;
+    border-radius:16px;
+    background:#F2F6FF;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-shrink: 0;
+}
+
+.continue-icon img{
+    width:32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.continue-content{
+    flex:1;
+    min-width: 0;
+}
+
+.continue-content h3{
+    font-size:15px;
+    color:#181818;
+    font-weight:800;
+    margin-bottom:4px;
+}
+
+.continue-content .status{
+    display: inline-block;
+    font-size:11px;
+    color:#6E61FF;
+    background: rgba(110, 97, 255, 0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom:10px;
+}
+
+.progress-bar{
+    width:100%;
+    height:6px;
+    background:#ECECFA;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:65%;
+    height:100%;
+    border-radius:30px;
+
+    background:
+    linear-gradient(90deg,#4E7BFF,#4167FF);
+}
+
+.percent{
+    font-size:15px;
+    font-weight:800;
+    color:#232323;
+    flex-shrink: 0;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions{
+    margin-top:28px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.action-card{
+    background:#fff;
+    border-radius:20px;
+    padding:16px 8px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+
+    box-shadow:
+    0 10px 25px rgba(112,115,255,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Subtle background circles behind each action icon */
+.action-card:nth-child(1){
+    background: linear-gradient(180deg, #ffffff 0%, #f0f4ff 100%);
+}
+.action-card:nth-child(2){
+    background: linear-gradient(180deg, #ffffff 0%, #e8faf7 100%);
+}
+.action-card:nth-child(3){
+    background: linear-gradient(180deg, #ffffff 0%, #fff0f0 100%);
+}
+.action-card:nth-child(4){
+    background: linear-gradient(180deg, #ffffff 0%, #f3f0ff 100%);
+}
+
+.action-card:active {
+    transform: scale(0.95);
+}
+
+/* Distinct colors for each action icon */
+.action-card:nth-child(1) i{
+    font-size:22px;
+    color:#4E7BFF;
+}
+.action-card:nth-child(2) i{
+    font-size:22px;
+    color:#16C6B4;
+}
+.action-card:nth-child(3) i{
+    font-size:22px;
+    color:#FF6B6B;
+}
+.action-card:nth-child(4) i{
+    font-size:22px;
+    color:#7C52FF;
+}
+
+.action-card span{
+    font-size:12px;
+    font-weight:700;
+    color:#404040;
+}
+
+/* =========================
+   CHALLENGE
+========================= */
+
+.challenge-section {
+    margin-top: 28px;
+}
+
+.challenge-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 10px 25px rgba(112,115,255,0.05);
+}
+
+.challenge-card p {
+    font-size: 14px;
+    color: #404040;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.challenge-bar {
+    width: 100%;
+    height: 6px;
+    background: #ECECFA;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.challenge-fill {
+    width: 33%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #FF9F43, #FF6B6B);
+}
+
+/* =========================
+   TAB BAR
+========================= */
+
+.tabbar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform: translateX(-50%);
+
+    width:100%;
+    max-width: 430px;
+    height:88px;
+
+    background:#fff;
+
+    border-top-left-radius:30px;
+    border-top-right-radius:30px;
+
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+
+    box-shadow:
+    0 -10px 30px rgba(117,117,170,0.08);
+    z-index: 100;
+}
+
+.tab{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding: 8px 0;
+    width: 60px;
+
+    color:#A6A6BA;
+    transition:0.3s;
+    cursor: pointer;
+}
+
+.tab i{
+    font-size:20px;
+}
+
+.tab span{
+    font-size:11px;
+    font-weight:700;
+}
+
+.tab.active{
+    color:#6B5CFF;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:390px){
+
+    .subject-card{
+        min-height:170px;
+        padding:16px 12px 14px;
+    }
+
+    .subject-card h3{
+        font-size:16px;
+    }
+
+    .subject-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+    }
+
+    .subject-icon img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .user-info h1 {
+        font-size: 24px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .action-card {
+        padding: 14px 6px;
+    }
+}
+
+@media(min-width:431px){
+    body {
+        background: #e8e6f3;
+    }
+
+    .app {
+        background: #F6F5FB;
+        min-height: 100vh;
+    }
+}
+  </style>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <button class="menu-btn" onclick="window.location.href='Secciongrado.html'">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div class="user-info">
+      <h1 id="userGreeting">¡Hola, Alex! 👋</h1>
+      <p>¿Qué quieres aprender hoy?</p>
+    </div>
+
+    <div class="notification-btn">
+      <i class="fa-regular fa-bell"></i>
+    </div>
+
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input type="text"
+    placeholder="Buscar temas, ejercicios, videos...">
+
+  </div>
+
+  <!-- AREAS -->
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Áreas de estudio</h2>
+    </div>
+
+    <div class="subjects">
+
+      <!-- FISICA -->
+      <div class="subject-card physics">
+
+        <div class="subject-icon">
+          <img src="asset/Images/fis.png" alt="Física">
+        </div>
+
+        <h3>Física</h3>
+
+        <p>
+          Mecánica, ondas,
+          termodinámica y más
+        </p>
+
+      </div>
+
+      <!-- QUIMICA -->
+      <div class="subject-card chemistry">
+
+        <div class="subject-icon">
+          <img src="asset/Images/quins.png" alt="Química">
+        </div>
+
+        <h3>Química</h3>
+
+        <p>
+          Estequiometría,
+          enlaces, termoquímica y más
+        </p>
+
+      </div>
+
+      <!-- MATEMATICA -->
+      <div class="subject-card math">
+
+        <div class="subject-icon">
+          <img src="asset/Images/matsin.png" alt="Matemática">
+        </div>
+
+        <h3>Matemática</h3>
+
+        <p>
+          Álgebra, cálculo,
+          geometría y más
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTINUE -->
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Continúa aprendiendo</h2>
+      <span>Ver todo</span>
+    </div>
+
+    <div class="continue-card">
+
+      <div class="continue-icon">
+        <img src="asset/Images/fis.png" alt="Física">
+      </div>
+
+      <div class="continue-content">
+
+        <h3>Física: Leyes de Newton</h3>
+
+        <p class="status">En progreso</p>
+
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+
+      </div>
+
+      <div class="percent">
+        65%
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="actions">
+
+    <div class="action-card">
+      <i class="fa-regular fa-pen-to-square"></i>
+      <span>Ejercicios</span>
+    </div>
+
+    <div class="action-card">
+      <i class="fa-regular fa-file-lines"></i>
+      <span>Resúmenes</span>
+    </div>
+
+    <div class="action-card">
+      <i class="fa-regular fa-circle-play"></i>
+      <span>Videos</span>
+    </div>
+
+    <div class="action-card">
+      <i class="fa-regular fa-clipboard"></i>
+      <span>Exámenes</span>
+    </div>
+
+  </section>
+
+  <!-- DAILY CHALLENGE -->
+  <section class="section challenge-section">
+    <div class="section-title">
+      <h2>Reto del día 🔥</h2>
+      <span class="challenge-progress">1/3</span>
+    </div>
+    <div class="challenge-card">
+      <p>Resuelve 3 ejercicios de cualquier área</p>
+      <div class="challenge-bar">
+        <div class="challenge-fill"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+
+  <div class="tab active" data-page="inicio">
+    <i class="fa-solid fa-house"></i>
+    <span>Inicio</span>
+  </div>
+
+  <div class="tab" data-page="explorar">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Explorar</span>
+  </div>
+
+  <div class="tab" data-page="mestudio">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Mi estudio</span>
+  </div>
+
+  <div class="tab" data-page="progreso">
+    <i class="fa-solid fa-chart-column"></i>
+    <span>Progreso</span>
+  </div>
+
+  <div class="tab" data-page="perfil">
+    <i class="fa-regular fa-user"></i>
+    <span>Perfil</span>
+  </div>
+
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar nombre del usuario desde sessionStorage
+    const userName = sessionStorage.getItem('novaUserName') || 'Alex';
+    const greetingEl = document.getElementById('userGreeting');
+    if (greetingEl) {
+        greetingEl.textContent = `¡Hola, ${userName}! 👋`;
+    }
+
+    // Tab navigation
+    const tabs = document.querySelectorAll('.tab');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const page = this.dataset.page || this.querySelector('span').textContent.toLowerCase().replace(' ', '');
+
+            if (page === 'mestudio' || page === 'miestudio' || this.querySelector('span').textContent === 'Mi estudio') {
+                window.location.href = 'miestudio.html';
+            } else if (page === 'inicio' || this.querySelector('span').textContent === 'Inicio') {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            }
+            else if (page == 'explorar'){
+                window.location.href = 'explorar.html';
+            } 
+             else if (page == 'perfil'){
+                window.location.href = 'perfil.html';
+            }
+            else {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                console.log('Navegando a:', page);
+            }
+        });
+    });
+
+    // Search input focus effect
+    const searchInput = document.querySelector('.search input');
+    const searchContainer = document.querySelector('.search');
+
+    searchInput.addEventListener('focus', function() {
+        searchContainer.style.boxShadow = '0 10px 25px rgba(110, 97, 255, 0.15)';
+    });
+
+    searchInput.addEventListener('blur', function() {
+        searchContainer.style.boxShadow = '0 10px 25px rgba(149,157,165,0.06)';
+    });
+
+    // Subject card click effect
+    const subjectCards = document.querySelectorAll('.subject-card');
+    subjectCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const subject = this.querySelector('h3').textContent;
+            if (subject === 'Física') {
+                window.location.href = 'fisica.html';
+            } else {
+                console.log('Subject clicked:', subject);
+            }
+        });
+    });
+
+    // Action cards click effect - redirigen a las nuevas pantallas
+    const actionCards = document.querySelectorAll('.action-card');
+    actionCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const action = this.querySelector('span').textContent;
+            if (action === 'Ejercicios') {
+                window.location.href = 'ejercicios.html';
+            } else if (action === 'Resúmenes') {
+                window.location.href = 'resumenes.html';
+            } else if (action === 'Videos') {
+                window.location.href = 'videos.html';
+            } else if (action === 'Exámenes') {
+                window.location.href = 'examenes.html';
+            }
+        });
+    });
+
+    // "Ver todo" click
+    const verTodo = document.querySelector('.section-title span');
+    if(verTodo) {
+        verTodo.addEventListener('click', function() {
+            console.log('Ver todo clicked');
+        });
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ejercicio - Undécimo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Urbanist',sans-serif;
+}
+
+body{
+    background:#F6F5FB;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app{
+    width:100%;
+    max-width:430px;
+    padding: 24px 18px 40px;
+}
+
+/* =========================
+   HEADER EJERCICIO
+========================= */
+
+.header-ejercicio{
+    margin-bottom: 16px;
+}
+
+.header-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.back-btn{
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(123,97,255,0.08);
+    text-decoration: none;
+    color: #1B1B1B;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.back-btn:active{
+    transform: scale(0.95);
+}
+
+.header-top h2{
+    flex: 1;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+    text-align: center;
+}
+
+.progress-counter{
+    font-size: 14px;
+    font-weight: 700;
+    color: #9CA3AF;
+    flex-shrink: 0;
+}
+
+.progress-counter span:first-child{
+    color: #111827;
+}
+
+.bookmark-btn{
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(123,97,255,0.08);
+    cursor: pointer;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.bookmark-btn:active{
+    transform: scale(0.95);
+}
+
+.bookmark-btn i{
+    font-size: 18px;
+    color: #1B1B1B;
+}
+
+/* =========================
+   BREADCRUMB
+========================= */
+
+.breadcrumb{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.breadcrumb-active{
+    color: #6B5CFF;
+}
+
+.breadcrumb-separator{
+    color: #D1D5DB;
+}
+
+.breadcrumb span:last-child{
+    color: #9CA3AF;
+}
+
+/* =========================
+   PREGUNTA
+========================= */
+
+.pregunta{
+    margin-bottom: 20px;
+}
+
+.pregunta p{
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.5;
+}
+
+/* =========================
+   IMAGEN EJERCICIO
+========================= */
+
+.ejercicio-imagen{
+    display: none; /* Se muestra solo cuando hay imagen */
+    justify-content: center;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    padding: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.ejercicio-imagen.visible {
+    display: flex;
+}
+
+.ejercicio-imagen img{
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Placeholder cuando no hay imagen */
+.ejercicio-imagen-placeholder {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(135deg, #E8E4FF, #F0F0FF);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    color: #6B5CFF;
+    font-size: 48px;
+}
+
+.ejercicio-imagen-placeholder.visible {
+    display: flex;
+}
+
+/* =========================
+   OPCIONES
+========================= */
+
+.opciones{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.opcion{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 18px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    position: relative;
+}
+
+.opcion:active{
+    transform: scale(0.98);
+}
+
+.opcion-letra{
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #F3F4F6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #6B7280;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.opcion-texto{
+    flex: 1;
+}
+
+.check-icon{
+    font-size: 20px;
+    color: #22C55E;
+    opacity: 0;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+/* ESTADO: SELECCIONADA */
+.opcion.seleccionada{
+    border-color: #6B5CFF;
+    background: #F5F3FF;
+}
+
+.opcion.seleccionada .opcion-letra{
+    background: #6B5CFF;
+    color: #fff;
+}
+
+/* ESTADO: CORRECTA */
+.opcion.correcta{
+    border-color: #22C55E;
+    background: #F0FDF4;
+}
+
+.opcion.correcta .opcion-letra{
+    background: #22C55E;
+    color: #fff;
+}
+
+.opcion.correcta .check-icon{
+    opacity: 1;
+}
+
+/* ESTADO: INCORRECTA */
+.opcion.incorrecta{
+    border-color: #EF4444;
+    background: #FEF2F2;
+    opacity: 0.6;
+}
+
+.opcion.incorrecta .opcion-letra{
+    background: #EF4444;
+    color: #fff;
+}
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback{
+    background: #F0FDF4;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.feedback.mostrar{
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn{
+    from{ opacity: 0; transform: translateY(-10px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+.feedback-header{
+    font-size: 15px;
+    font-weight: 700;
+    color: #22C55E;
+    margin-bottom: 6px;
+}
+
+.feedback p{
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* =========================
+   BOTÓN SIGUIENTE
+========================= */
+
+.btn-siguiente{
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(90deg, #6B5CFF, #7C52FF);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 25px rgba(107, 92, 255, 0.3);
+}
+
+.btn-siguiente:active{
+    transform: scale(0.98);
+}
+
+.btn-siguiente:disabled{
+    background: #D1D5DB;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:390px){
+    .pregunta p{
+        font-size: 15px;
+    }
+    .opcion{
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+}
+
+@media(min-width:431px){
+    body {
+        background: #e8e6f3;
+    }
+    .app {
+        background: #F6F5FB;
+        min-height: 100vh;
+    }
+}
+</style>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header-ejercicio">
+    <div class="header-top">
+      <a href="fisica.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <h2>Ejercicio</h2>
+      <div class="progress-counter">
+        <span id="current-question">1</span>/<span id="total-questions">10</span>
+      </div>
+      <div class="bookmark-btn">
+        <i class="fa-regular fa-bookmark"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <span class="breadcrumb-active">Física</span>
+    <span class="breadcrumb-separator">·</span>
+    <span>Dinámica</span>
+  </div>
+
+  <!-- CONTENIDO DEL EJERCICIO -->
+  <div class="ejercicio-content">
+
+    <!-- PREGUNTA -->
+    <div class="pregunta">
+      <p id="pregunta-texto">
+        Cargando pregunta...
+      </p>
+    </div>
+
+    <!-- IMAGEN DEL EJERCICIO -->
+    <div class="ejercicio-imagen" id="imagen-container">
+      <img src="" alt="Diagrama del ejercicio" id="ejercicio-img" onerror="this.parentElement.classList.remove('visible'); document.getElementById('imagen-placeholder').classList.add('visible');">
+    </div>
+
+    <!-- Placeholder cuando no hay imagen -->
+    <div class="ejercicio-imagen-placeholder" id="imagen-placeholder">
+      <i class="fa-solid fa-image"></i>
+    </div>
+
+    <!-- OPCIONES -->
+    <div class="opciones" id="opciones-container">
+      <!-- Se genera dinámicamente -->
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback" id="feedback">
+      <div class="feedback-header">
+        <span id="feedback-titulo">¡Correcto! 🎉</span>
+      </div>
+      <p id="feedback-texto"></p>
+    </div>
+
+    <!-- BOTÓN SIGUIENTE -->
+    <button class="btn-siguiente" id="btn-siguiente" disabled>
+      Siguiente
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ============================================
+    // DATOS DE LOS CUESTIONARIOS
+    // ============================================
+    const quizzes = {
+        dinamica: {
+            titulo: 'Dinámica',
+            preguntas: [
+                {
+                    texto: 'Un bloque de 5 kg se mueve sobre una superficie sin fricción con una fuerza horizontal de 20 N. ¿Cuál es la aceleración del bloque?',
+                    imagen: 'asset/Images/kilos.png',
+                    opciones: [
+                        { letra: 'A', texto: '2 m/s²', correcta: false },
+                        { letra: 'B', texto: '4 m/s²', correcta: true },
+                        { letra: 'C', texto: '10 m/s²', correcta: false },
+                        { letra: 'D', texto: '25 m/s²', correcta: false }
+                    ],
+                    explicacion: 'Aplicando la segunda ley de Newton:<br>a = F / m = 20 / 5 = 4 m/s²'
+                },
+                {
+                    texto: '¿Cuál es la unidad de fuerza en el Sistema Internacional?',
+                    imagen: 'asset/Images/newton.jpg',
+                    opciones: [
+                        { letra: 'A', texto: 'Joule (J)', correcta: false },
+                        { letra: 'B', texto: 'Newton (N)', correcta: true },
+                        { letra: 'C', texto: 'Watt (W)', correcta: false },
+                        { letra: 'D', texto: 'Pascal (Pa)', correcta: false }
+                    ],
+                    explicacion: 'La unidad de fuerza en el SI es el Newton (N), definido como kg·m/s².'
+                }
+            ]
+        }
+    };
+
+    // ============================================
+    // ESTADO ACTUAL
+    // ============================================
+    let currentQuiz = 'dinamica';
+    let currentQuestion = 0;
+    let answered = false;
+
+    // Obtener parámetro de URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const quizParam = urlParams.get('quiz');
+    if (quizParam && quizzes[quizParam]) {
+        currentQuiz = quizParam;
+    }
+
+    const quiz = quizzes[currentQuiz];
+
+    // ============================================
+    // ELEMENTOS DEL DOM
+    // ============================================
+    const preguntaTexto = document.getElementById('pregunta-texto');
+    const imagenContainer = document.getElementById('imagen-container');
+    const ejercicioImg = document.getElementById('ejercicio-img');
+    const imagenPlaceholder = document.getElementById('imagen-placeholder');
+    const opcionesContainer = document.getElementById('opciones-container');
+    const feedback = document.getElementById('feedback');
+    const feedbackTitulo = document.getElementById('feedback-titulo');
+    const feedbackTexto = document.getElementById('feedback-texto');
+    const btnSiguiente = document.getElementById('btn-siguiente');
+    const currentSpan = document.getElementById('current-question');
+    const totalSpan = document.getElementById('total-questions');
+
+    // ============================================
+    // CARGAR PREGUNTA
+    // ============================================
+    function cargarPregunta(index) {
+        const q = quiz.preguntas[index];
+        answered = false;
+
+        // Actualizar contador
+        currentSpan.textContent = index + 1;
+        totalSpan.textContent = quiz.preguntas.length;
+
+        // Texto de la pregunta
+        preguntaTexto.textContent = q.texto;
+
+        // Imagen - Manejo mejorado
+        if (q.imagen && q.imagen.trim() !== '') {
+            ejercicioImg.src = q.imagen;
+            ejercicioImg.onload = function() {
+                imagenContainer.classList.add('visible');
+                imagenPlaceholder.classList.remove('visible');
+            };
+            ejercicioImg.onerror = function() {
+                imagenContainer.classList.remove('visible');
+                imagenPlaceholder.classList.add('visible');
+            };
+        } else {
+            imagenContainer.classList.remove('visible');
+            imagenPlaceholder.classList.add('visible');
+        }
+
+        // Generar opciones
+        opcionesContainer.innerHTML = '';
+        q.opciones.forEach(op => {
+            const btn = document.createElement('button');
+            btn.className = 'opcion';
+            btn.dataset.value = op.letra;
+            btn.dataset.correcta = op.correcta;
+            btn.innerHTML = `
+                <span class="opcion-letra">${op.letra}</span>
+                <span class="opcion-texto">${op.texto}</span>
+                <i class="fa-solid fa-circle-check check-icon"></i>
+            `;
+            btn.addEventListener('click', () => seleccionarOpcion(btn, op.correcta));
+            opcionesContainer.appendChild(btn);
+        });
+
+        // Ocultar feedback
+        feedback.classList.remove('mostrar');
+
+        // Deshabilitar botón siguiente hasta responder
+        btnSiguiente.textContent = 'Siguiente';
+        btnSiguiente.disabled = true;
+        btnSiguiente.style.opacity = '0.5';
+    }
+
+    // ============================================
+    // SELECCIONAR OPCIÓN
+    // ============================================
+    function seleccionarOpcion(btn, esCorrecta) {
+        if (answered) return;
+        answered = true;
+
+        const opciones = document.querySelectorAll('.opcion');
+
+        opciones.forEach(op => {
+            const esLaCorrecta = op.dataset.correcta === 'true';
+            if (esLaCorrecta) {
+                op.classList.add('correcta');
+            }
+        });
+
+        if (!esCorrecta) {
+            btn.classList.add('incorrecta');
+            feedbackTitulo.textContent = 'Incorrecto 😔';
+            feedbackTitulo.style.color = '#EF4444';
+            feedback.style.background = '#FEF2F2';
+        } else {
+            btn.classList.add('correcta');
+            feedbackTitulo.textContent = '¡Correcto! 🎉';
+            feedbackTitulo.style.color = '#22C55E';
+            feedback.style.background = '#F0FDF4';
+        }
+
+        // Mostrar explicación
+        feedbackTexto.innerHTML = quiz.preguntas[currentQuestion].explicacion;
+        feedback.classList.add('mostrar');
+
+        // Habilitar botón siguiente
+        btnSiguiente.disabled = false;
+        btnSiguiente.style.opacity = '1';
+    }
+
+    // ============================================
+    // BOTÓN SIGUIENTE
+    // ============================================
+    btnSiguiente.addEventListener('click', function() {
+        if (currentQuestion < quiz.preguntas.length - 1) {
+            currentQuestion++;
+            cargarPregunta(currentQuestion);
+        } else {
+            // Fin del cuestionario
+            preguntaTexto.textContent = '¡Felicidades! Has completado el cuestionario.';
+            imagenContainer.classList.remove('visible');
+            imagenPlaceholder.classList.remove('visible');
+            opcionesContainer.innerHTML = '';
+            feedback.classList.remove('mostrar');
+            btnSiguiente.textContent = 'Volver a Ejercicios';
+            btnSiguiente.disabled = false;
+            btnSiguiente.style.opacity = '1';
+            btnSiguiente.onclick = () => {
+                window.location.href = 'fisica.html';
+            };
+        }
+    });
+
+    // ============================================
+    // BOOKMARK TOGGLE
+    // ============================================
+    const bookmarkBtn = document.querySelector('.bookmark-btn');
+    let bookmarked = false;
+    bookmarkBtn.addEventListener('click', function() {
+        bookmarked = !bookmarked;
+        const icon = this.querySelector('i');
+        if (bookmarked) {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+            icon.style.color = '#6B5CFF';
+        } else {
+            icon.classList.remove('fa-solid');
+            icon.classList.add('fa-regular');
+            icon.style.color = '#1B1B1B';
+        }
+    });
+
+    // ============================================
+    // INICIALIZAR
+    // ============================================
+    cargarPregunta(currentQuestion);
+});
+</script>
+</body>
+</html>

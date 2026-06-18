@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ejercicios - NovaLearn</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<base target="_blank">
+</head>
+<body>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Urbanist',sans-serif; }
+
+body { background:#F6F5FB; display:flex; justify-content:center; min-height:100vh; overflow-x:hidden; -webkit-tap-highlight-color: transparent; }
+
+.app { width:100%; max-width:430px; padding:24px 18px 120px; }
+
+/* HEADER */
+.header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+.back-btn { width:42px; height:42px; background:#fff; border:none; border-radius:15px; display:flex; justify-content:center; align-items:center; box-shadow:0 10px 30px rgba(123,97,255,0.08); cursor:pointer; transition:transform 0.2s; }
+.back-btn:active { transform:scale(0.95); }
+.back-btn i { font-size:18px; color:#1B1B1B; }
+.header h1 { font-size:24px; font-weight:800; color:#111827; letter-spacing:-0.5px; flex:1; }
+
+/* FILTROS */
+.filtros { display:flex; gap:10px; margin-bottom:24px; overflow-x:auto; padding-bottom:4px; }
+.filtros::-webkit-scrollbar { display:none; }
+.filtro { padding:10px 18px; border-radius:30px; border:1.5px solid #E2E8F0; background:#fff; font-size:14px; font-weight:700; color:#6B7280; cursor:pointer; white-space:nowrap; transition:all 0.2s; }
+.filtro.active { background:#6B5CFF; color:#fff; border-color:#6B5CFF; }
+
+/* EJERCICIO CARD */
+.ejercicio-card { background:#fff; border-radius:24px; padding:22px; margin-bottom:16px; box-shadow:0 10px 30px rgba(112,115,255,0.06); }
+.ejercicio-tag { display:inline-block; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; margin-bottom:12px; }
+.tag-fisica { background:#EFF6FF; color:#3B82F6; }
+.tag-quimica { background:#ECFDF5; color:#10B981; }
+.tag-mate { background:#F3E8FF; color:#8B5CF6; }
+
+.ejercicio-pregunta { font-size:16px; font-weight:700; color:#111827; margin-bottom:16px; line-height:1.5; }
+
+.opciones { display:flex; flex-direction:column; gap:10px; }
+.opcion { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:14px; border:2px solid #E5E7EB; background:#fff; cursor:pointer; transition:all 0.2s; }
+.opcion:hover { border-color:#6B5CFF; }
+.opcion.letra { width:32px; height:32px; border-radius:50%; background:#F3F4F6; display:flex; justify-content:center; align-items:center; font-size:14px; font-weight:800; color:#6B7280; flex-shrink:0; }
+.opcion-texto { font-size:15px; font-weight:600; color:#374151; }
+
+.opcion.correcta { border-color:#22C55E; background:#F0FDF4; }
+.opcion.correcta .letra { background:#22C55E; color:#fff; }
+.opcion.incorrecta { border-color:#EF4444; background:#FEF2F2; }
+.opcion.incorrecta .letra { background:#EF4444; color:#fff; }
+
+.resultado { margin-top:14px; padding:12px 16px; border-radius:12px; font-size:14px; font-weight:700; display:none; }
+.resultado.show { display:block; }
+.resultado.ok { background:#F0FDF4; color:#16A34A; }
+.resultado.bad { background:#FEF2F2; color:#DC2626; }
+
+/* TAB BAR */
+.tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; height:88px; background:#fff; border-top-left-radius:30px; border-top-right-radius:30px; display:flex; justify-content:space-around; align-items:center; box-shadow:0 -10px 30px rgba(117,117,170,0.08); z-index:100; }
+.tab { display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0; width:60px; color:#A6A6BA; transition:0.3s; cursor:pointer; text-decoration:none; }
+.tab i { font-size:20px; }
+.tab span { font-size:11px; font-weight:700; }
+.tab.active { color:#6B5CFF; }
+
+@media(min-width:431px){ body { background:#e8e6f3; } .app { background:#F6F5FB; min-height:100vh; } }
+</style>
+
+<div class="app">
+
+  <header class="header">
+    <button class="back-btn" onclick="window.location.href='undecimo.html'">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <h1>Ejercicios</h1>
+  </header>
+
+  <div class="filtros">
+    <div class="filtro active" data-materia="todos">Todos</div>
+    <div class="filtro" data-materia="fisica">Física</div>
+    <div class="filtro" data-materia="quimica">Química</div>
+    <div class="filtro" data-materia="mate">Matemática</div>
+  </div>
+
+  <!-- EJERCICIO 1 - FÍSICA -->
+  <div class="ejercicio-card" data-materia="fisica">
+    <span class="ejercicio-tag tag-fisica">Física</span>
+    <p class="ejercicio-pregunta">Un cuerpo cae libremente desde una altura de 45 m. ¿Cuánto tiempo tarda en llegar al suelo? (g = 10 m/s²)</p>
+    <div class="opciones">
+      <div class="opcion" data-correcta="false"><div class="letra">A</div><span class="opcion-texto">2 segundos</span></div>
+      <div class="opcion" data-correcta="true"><div class="letra">B</div><span class="opcion-texto">3 segundos</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">C</div><span class="opcion-texto">4.5 segundos</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">D</div><span class="opcion-texto">9 segundos</span></div>
+    </div>
+    <div class="resultado ok">✅ ¡Correcto! Usando h = ½gt² → t = √(2h/g) = √(90/10) = 3 s</div>
+    <div class="resultado bad">❌ Incorrecto. Recuerda: h = ½gt², despeja t.</div>
+  </div>
+
+  <!-- EJERCICIO 2 - QUÍMICA -->
+  <div class="ejercicio-card" data-materia="quimica">
+    <span class="ejercicio-tag tag-quimica">Química</span>
+    <p class="ejercicio-pregunta">¿Cuántos moles de agua (H₂O) hay en 36 gramos de agua? (Masa molar H₂O = 18 g/mol)</p>
+    <div class="opciones">
+      <div class="opcion" data-correcta="false"><div class="letra">A</div><span class="opcion-texto">1 mol</span></div>
+      <div class="opcion" data-correcta="true"><div class="letra">B</div><span class="opcion-texto">2 moles</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">C</div><span class="opcion-texto">0.5 moles</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">D</div><span class="opcion-texto">18 moles</span></div>
+    </div>
+    <div class="resultado ok">✅ ¡Correcto! n = m/M = 36/18 = 2 moles</div>
+    <div class="resultado bad">❌ Incorrecto. n = masa / masa molar</div>
+  </div>
+
+  <!-- EJERCICIO 3 - MATEMÁTICA -->
+  <div class="ejercicio-card" data-materia="mate">
+    <span class="ejercicio-tag tag-mate">Matemática</span>
+    <p class="ejercicio-pregunta">Resuelve la ecuación: 2x² - 8x + 6 = 0</p>
+    <div class="opciones">
+      <div class="opcion" data-correcta="false"><div class="letra">A</div><span class="opcion-texto">x = 1 y x = 2</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">B</div><span class="opcion-texto">x = -1 y x = -3</span></div>
+      <div class="opcion" data-correcta="true"><div class="letra">C</div><span class="opcion-texto">x = 1 y x = 3</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">D</div><span class="opcion-texto">x = 2 y x = 3</span></div>
+    </div>
+    <div class="resultado ok">✅ ¡Correcto! Factorizando: 2(x² - 4x + 3) = 2(x-1)(x-3) = 0 → x=1, x=3</div>
+    <div class="resultado bad">❌ Incorrecto. Factoriza o usa la fórmula general.</div>
+  </div>
+
+  <!-- EJERCICIO 4 - FÍSICA -->
+  <div class="ejercicio-card" data-materia="fisica">
+    <span class="ejercicio-tag tag-fisica">Física</span>
+    <p class="ejercicio-pregunta">Segunda Ley de Newton: Si una fuerza neta de 20 N actúa sobre un cuerpo de 4 kg, ¿cuál es su aceleración?</p>
+    <div class="opciones">
+      <div class="opcion" data-correcta="false"><div class="letra">A</div><span class="opcion-texto">2 m/s²</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">B</div><span class="opcion-texto">4 m/s²</span></div>
+      <div class="opcion" data-correcta="true"><div class="letra">C</div><span class="opcion-texto">5 m/s²</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">D</div><span class="opcion-texto">80 m/s²</span></div>
+    </div>
+    <div class="resultado ok">✅ ¡Correcto! F = ma → a = F/m = 20/4 = 5 m/s²</div>
+    <div class="resultado bad">❌ Incorrecto. Recuerda: a = F/m</div>
+  </div>
+
+  <!-- EJERCICIO 5 - QUÍMICA -->
+  <div class="ejercicio-card" data-materia="quimica">
+    <span class="ejercicio-tag tag-quimica">Química</span>
+    <p class="ejercicio-pregunta">¿Qué tipo de enlace se forma entre el sodio (Na) y el cloro (Cl)?</p>
+    <div class="opciones">
+      <div class="opcion" data-correcta="false"><div class="letra">A</div><span class="opcion-texto">Covalente</span></div>
+      <div class="opcion" data-correcta="true"><div class="letra">B</div><span class="opcion-texto">Iónico</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">C</div><span class="opcion-texto">Metálico</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">D</div><span class="opcion-texto">Puente de hidrógeno</span></div>
+    </div>
+    <div class="resultado ok">✅ ¡Correcto! Na cede un electrón a Cl, formando Na⁺ y Cl⁻ (enlace iónico)</div>
+    <div class="resultado bad">❌ Incorrecto. Na es metal y Cl es no metal → enlace iónico.</div>
+  </div>
+
+  <!-- EJERCICIO 6 - MATEMÁTICA -->
+  <div class="ejercicio-card" data-materia="mate">
+    <span class="ejercicio-tag tag-mate">Matemática</span>
+    <p class="ejercicio-pregunta">¿Cuál es la derivada de f(x) = 3x² + 4x - 7?</p>
+    <div class="opciones">
+      <div class="opcion" data-correcta="false"><div class="letra">A</div><span class="opcion-texto">6x + 4 - 7</span></div>
+      <div class="opcion" data-correcta="true"><div class="letra">B</div><span class="opcion-texto">6x + 4</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">C</div><span class="opcion-texto">3x + 4</span></div>
+      <div class="opcion" data-correcta="false"><div class="letra">D</div><span class="opcion-texto">6x² + 4</span></div>
+    </div>
+    <div class="resultado ok">✅ ¡Correcto! f'(x) = 6x + 4 (la derivada de la constante es 0)</div>
+    <div class="resultado bad">❌ Incorrecto. Recuerda: d/dx(xⁿ) = nxⁿ⁻¹ y d/dx(constante) = 0</div>
+  </div>
+
+</div>
+
+<!-- TAB BAR -->
+<nav class="tabbar">
+  <div class="tab" data-page="inicio" onclick="window.location.href='undecimo.html'"><i class="fa-solid fa-house"></i><span>Inicio</span></div>
+  <div class="tab" data-page="explorar"><i class="fa-solid fa-magnifying-glass"></i><span>Explorar</span></div>
+  <div class="tab" data-page="miestudio"><i class="fa-solid fa-book-open"></i><span>Mi estudio</span></div>
+  <div class="tab" data-page="progreso"><i class="fa-solid fa-chart-column"></i><span>Progreso</span></div>
+  <div class="tab" data-page="perfil" onclick="window.location.href='perfil.html'"><i class="fa-regular fa-user"></i><span>Perfil</span></div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Filtros
+  const filtros = document.querySelectorAll('.filtro');
+  const ejercicios = document.querySelectorAll('.ejercicio-card');
+
+  filtros.forEach(f => {
+    f.addEventListener('click', function() {
+      filtros.forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      const materia = this.dataset.materia;
+      ejercicios.forEach(e => {
+        e.style.display = (materia === 'todos' || e.dataset.materia === materia) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Lógica de respuestas
+  document.querySelectorAll('.ejercicio-card').forEach(card => {
+    const opciones = card.querySelectorAll('.opcion');
+    const okMsg = card.querySelector('.resultado.ok');
+    const badMsg = card.querySelector('.resultado.bad');
+    let respondido = false;
+
+    opciones.forEach(op => {
+      op.addEventListener('click', function() {
+        if (respondido) return;
+        respondido = true;
+        const esCorrecta = this.dataset.correcta === 'true';
+
+        opciones.forEach(o => {
+          if (o.dataset.correcta === 'true') o.classList.add('correcta');
+        });
+
+        if (esCorrecta) {
+          okMsg.classList.add('show');
+        } else {
+          this.classList.add('incorrecta');
+          badMsg.classList.add('show');
+        }
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
